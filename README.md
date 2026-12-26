@@ -5,13 +5,15 @@
 Developed by the MATE Digital Sensory Science Research Group,
 Hungarian University of Agriculture and Life Sciences.
 
-## ImmersEYE Analysis
+## ImmersEYE Analysis — Version 1
 
 Already have Unity gaze recordings? Use the desktop app to inspect gaze and areas of interest, compare participants and products, run statistical analyses and export results. You can use compatible recordings from other Unity projects without installing Unity.
 
-**[Download for macOS or Windows](https://github.com/MATESensoryVR/ImmersEYE/releases/tag/analysis-v2.1.3rc1)** · **[Installation and step-by-step guide](ImmersEYE%20Analysis/README.md)**
+**[Download for macOS or Windows](https://github.com/MATESensoryVR/ImmersEYE/releases/tag/analysis-v1)** · **[Installation and step-by-step guide](ImmersEYE%20Analysis/README.md)**
 
-The guide covers Home, Recordings, Visualizer, Results, Statistics and Export. The remaining instructions on this page cover the Unity recording project.
+![ImmersEYE Analysis showing a synthetic gaze heatmap](ImmersEYE%20Analysis/screenshots/visualizer.png)
+
+The illustrated guide includes practice files and covers Home, Recordings, Visualizer, Results, Statistics and Export. The remaining instructions on this page cover the Unity recording project.
 
 ## Overview
 
