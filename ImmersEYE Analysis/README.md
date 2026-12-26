@@ -23,7 +23,7 @@ Choose the ZIP for your computer under **Assets**. The GitHub source archives co
 | Apple Silicon Mac, macOS 14 or newer | Extract the macOS ZIP. Move **ImmersEYE.app** to Applications and open it. This build is ad hoc signed and has no Apple notarisation. If macOS blocks it, consult your administrator. |
 | Windows x64 | Extract the entire Windows ZIP into a permanent writable folder such as Documents. Open the **ImmersEYE** folder and double-click **ImmersEYE.cmd**. Optionally run **Create desktop shortcut.cmd** to add the MATE DSS icon. Moving the folder requires recreating the shortcut. |
 
-The Windows package is unsigned and has been archive-checked on macOS. Testing on a Windows machine is pending. Run **Diagnose.cmd** if startup fails. Logs are in `%LOCALAPPDATA%/ImmersEYE` on Windows and `~/Library/Logs/ImmersEYE` on macOS.
+A user confirmed that Version 1 runs on a Windows PC. The Windows package is unsigned. Run **Diagnose.cmd** if startup fails. Logs are in `%LOCALAPPDATA%/ImmersEYE` on Windows and `~/Library/Logs/ImmersEYE` on macOS.
 
 ### If macOS displays “ImmersEYE” Not Opened
 
