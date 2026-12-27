@@ -1,10 +1,10 @@
-# ImmersEYE Analysis — Version 1
+# ImmersEYE Analysis — Version 1 · Group view
 
 Analyse eye-tracking CSV files exported by Unity on a Mac or Windows PC. This desktop app works with the ImmersEYE study and compatible exports from other Unity projects, including HTC VIVE Focus Vision studies. You can analyse recorded data without opening Unity or connecting a headset.
 
-**[Download the desktop app for macOS or Windows](https://github.com/MATESensoryVR/ImmersEYE/releases/tag/analysis-v1)** · Version 1 · Research preview
+**[Download the desktop app for macOS or Windows](https://github.com/MATESensoryVR/ImmersEYE/releases/tag/analysis-v1-group)** · Version 1 · Research preview
 
-[Home](#1-home) · [Recordings](#2-recordings) · [Visualizer](#3-visualizer) · [Results](#4-results) · [Statistics](#5-statistics) · [Export](#6-export) · [Troubleshooting](#troubleshooting)
+[Home](#1-home) · [Recordings](#2-recordings) · [Visualizer](#3-visualizer) · [Group average](#group-average) · [Results](#4-results) · [Statistics](#5-statistics) · [Export](#6-export) · [Troubleshooting](#troubleshooting)
 
 ![Visualizer showing a synthetic gaze heatmap over three labelled targets](screenshots/visualizer.png)
 
@@ -13,6 +13,8 @@ Analyse eye-tracking CSV files exported by Unity on a Mac or Windows PC. This de
 **What you can learn** — Which objects received gaze? How soon did gaze reach an item? How much eligible viewing time fell on it? How do attention and sensory ratings vary across products? ImmersEYE reads existing recordings. It cannot recover an object identity or camera pose that the recorder never saved.
 
 All screenshots use invented data. The example records eight simulated participants in four blocks. Only Block A has observer video and camera metadata. The separate ratings example uses four fictional products.
+
+**Using an earlier build?** Download and extract the complete updated package. Keep the [original Version 1](https://github.com/MATESensoryVR/ImmersEYE/releases/tag/analysis-v1) if you need to repeat an earlier analysis. The group update identifies itself as `analysis-v1-group` in exported settings. The individual viewer remains available, with dark backgrounds in Layers, AOI check and I-VT.
 
 ## Install and start
 
@@ -23,7 +25,7 @@ Choose the ZIP for your computer under **Assets**. The GitHub source archives co
 | Apple Silicon Mac, macOS 14 or newer | Extract the macOS ZIP. Move **ImmersEYE.app** to Applications and open it. This build is ad hoc signed and has no Apple notarisation. If macOS blocks it, consult your administrator. |
 | Windows x64 | Extract the entire Windows ZIP into a permanent writable folder such as Documents. Open the **ImmersEYE** folder and double-click **ImmersEYE.cmd**. Optionally run **Create desktop shortcut.cmd** to add the MATE DSS icon. Moving the folder requires recreating the shortcut. |
 
-A user confirmed that Version 1 runs on a Windows PC. The Windows package is unsigned. Run **Diagnose.cmd** if startup fails. Logs are in `%LOCALAPPDATA%/ImmersEYE` on Windows and `~/Library/Logs/ImmersEYE` on macOS.
+The original Version 1 ran on a user’s Windows PC. The updated Windows archive was checked for file integrity and contents. Its application code was exercised on macOS, with a Windows launch still unverified. The Windows package is unsigned. Run **Diagnose.cmd** if startup fails. Logs are in `%LOCALAPPDATA%/ImmersEYE` on Windows and `~/Library/Logs/ImmersEYE` on macOS.
 
 ### If macOS displays “ImmersEYE” Not Opened
 
@@ -35,13 +37,13 @@ Apple has not notarised this research preview. A successful local launch does no
 
 ### Try it with the supplied examples
 
-[Download the synthetic practice files](https://github.com/MATESensoryVR/ImmersEYE/releases/download/analysis-v1/ImmersEYE-Analysis-Examples.zip) and extract them. The desktop ZIPs also include these files in **Examples**.
+[Download the synthetic practice files](https://github.com/MATESensoryVR/ImmersEYE/releases/download/analysis-v1-group/ImmersEYE-Analysis-Examples.zip) and extract them. The desktop ZIPs also include these files in **Examples**.
 
 | Goal | Start here | Expected result |
 | --- | --- | --- |
 | Inspect a gaze recording | **Home → Import gaze** and choose the **Demo** folder. Select **Add videos** and choose the same folder if needed. | 8 participants, 32 recordings, 8 videos and 4 blocks |
 | Match the screenshot above | In **Recordings**, open P001 / S01 / BLOCKA. Pause at frame 60. In **Layers**, set ± ms to 1100, enable Heatmap, disable Gaze, set σ to 31 and select Square root. | Three targets appear at 3.000 seconds. |
-| Reproduce the density map | In **Results**, select S01 and BLOCKA. Leave participants and the exact label blank. Run analysis. | Eight contributors in Density |
+| Reproduce the density map | In **Results**, select S01 and BLOCKA. Leave participants and the exact label blank. Run analysis. | Eight contributors in Group maps |
 | Try a statistical test | Choose **Statistics → Load ratings CSV** and open [example-ratings.csv](Examples/example-ratings.csv). | Four numeric attributes for eight participants across four products |
 
 The synthetic ratings are separate from the gaze recordings. Keep them outside **Demo**. The steps below also apply to your own data.
@@ -133,6 +135,33 @@ In the example, select **Filter by → hit_object_name** and **AOI / object → 
 
 **I-VT settings** control the maximum angular speed, minimum event duration and longest permitted sample gap. The initial settings are 30°/s, 100 ms and 100 ms. These are starting values. Choose settings appropriate for your sampling rate and design, document the choice and compare the sensitivity export.
 
+### Group average
+
+1. Import all participants’ gaze files and matching camera metadata. Open one recording and pause at the frame of interest. For the entire scene, leave **AOI / object** at **All**. To study a specific item, choose its exact label.
+2. Select **Visualizer → Group average**. This uses all imported participants in the open session and block, the current object filter and full recordings. It uses the I-VT settings shown and equal participant weights. It replaces the latest Results calculation. Save that calculation first if you need it.
+3. Choose a projection in the left menu and a layer in the next menu. Zoom up to 8× and drag the image to pan. **Save PNG** writes a labelled full-map figure. Close the window to return to the individual recording.
+4. For a subset of participants, a shared elapsed interval or several tasks, use **Results → Run analysis → Group maps**. The map selector separates each session and block. **Expand** reopens the large viewer. Check **Issues** for missing camera data, timing problems and excluded recordings.
+
+![Synthetic group heatmap with participant means and the group mean on a fixed scene](screenshots/group-average.png)
+
+**Projection matters.** Viewport coordinates describe where people looked relative to their own camera. Each projected sample uses its recording’s camera pose. A shared viewport position can represent different objects. **Static scene** projects recorded world hits onto the paused camera frame and uses the full selected interval. It appears when a matched frame is open for the selected session and block and qualifying hits project inside that frame. Use this overlay only when scene geometry, world origin, scale and object locations agree across recordings. Moving objects and occlusion can invalidate it. Verify object identity in **Items** and inspect the original Unity labels.
+
+| Layer | Interpretation |
+| --- | --- |
+| Gaze heatmap | Distribution of selected, projected gaze samples. Equal participant weighting gives each contributor the same total mass. |
+| Fixation heatmap | Distribution of projected I-VT event centres. Each contributor with a candidate has equal total weight, split equally across that person’s events. |
+| Fixation points | Cyan dots show one average location per person with a projected candidate. The orange cross is the average of those participant means. |
+| Heatmap + points | Gaze density and participant means together, with the group mean overlaid. |
+| All fixation points | One dot for each projected I-VT candidate. The orange cross still weights people equally. |
+
+**How the average is calculated.** An event centre is the mean position of its selected, visible samples. Within each recording the software averages the centres of the person’s events. The final point is the arithmetic mean of those participant means. For example, means at 20% and 80% of the width give a group mean at 50%, even if one person supplied more fixations. A mean can fall between objects. A contributor with gaze and no projected events adds zero to the average count and has no fixation location. A missing recording supplies neither a location nor a count.
+
+![All projected candidates for a synthetic block](screenshots/group-points.png)
+
+**Practice with the supplied simulation.** At the default 30°/s, 100 ms minimum duration and 100 ms maximum gap, Block A has no I-VT candidates. The gaze heatmap still works. For these screenshots only, the speed threshold was raised to 250°/s with both times at 100 ms, σ at 14 and Linear display. Open the first Block A recording at frame 60, choose **All**, run **Group average** and switch to **Static scene**. The eight simulated people give 58 projected candidates. Restore the original settings after the demonstration and choose thresholds independently for research data.
+
+![Equal-person fixation density from the same simulated recordings](screenshots/group-fixation.png)
+
 ## 4. Results
 
 Compare participants and conditions. Leave participant IDs blank for everyone or enter comma-separated IDs. Choose a session and block, then optionally set an elapsed time window and an exact item or AOI filter. Choose equal participant weighting or sample weighting for the density map. Click **Run analysis** after changing filters.
@@ -143,13 +172,13 @@ Compare participants and conditions. Leave participant IDs blank for everyone or
 | Recordings and Participants | Per-recording and participant summaries. Check duration and sampling rate before comparing counts. |
 | Items and Allocation | Use Items for the specific object hit and its recorded AOI. Allocation pools by assigned AOI name. Identical item names and IDs cannot be separated retrospectively. |
 | Fixations | Review candidate events. A selected event can include time outside the filter when only part of it intersects the selection. |
-| Density | Select one session and one block with compatible viewport data. The group heatmap uses normalised viewport coordinates across recordings. |
+| Group maps | Pick a session and block, then switch between heatmaps, mean locations and all candidate points. Inspect the displayed contributor count before comparing maps. |
 
 For a specific item, filter by `hit_object_name` and enter its exact Unity name. Compare `selected_share` (fraction of eligible samples), `selected_contiguous_s` (adjacent selected intervals within the gap threshold) and `selected_first_gaze_s` (time from the first finite timestamp).
 
 ![Group density for eight simulated participants in one block](screenshots/results.png)
 
-**Participant equal** normalises each contributor’s histogram before pooling. **Sample weighted** pools counts first, giving more weight to recordings with more projected samples. Density is a distribution over the normalised viewport. It is not a heatmap attached to one person's scene.
+**Participant equal** normalises each contributor’s histogram before pooling. **Sample weighted** pools counts first, giving more weight to recordings with more projected samples. These weights control gaze density. Fixation heatmaps and group mean locations always give contributors equal weight. Colours scale to the maximum of each image. Use the numerical grids to compare magnitudes.
 
 ![Items table showing Target_A, Target_B and Target_C with their recorded identifiers](screenshots/items.png)
 
@@ -231,9 +260,11 @@ Choose the bundle and select a destination. Each export creates a timestamped fo
 | --- | --- |
 | **Export recording** | Open a recording for processed gaze, quality measures, fixation candidates, AOI mapping and ray diagnostics. |
 | **Export frame** | Pause a paired recording with projected data. Save the original frame, overlays, heatmap, density matrix, projected points and available polygon checks. |
-| **Export group** | Run Results first. Save the latest comparison tables, contributors, exclusions and available viewport density. |
+| **Export group** | Run Results first. Save comparison tables, contributors, exclusions and a maps folder with labelled PNGs, numerical grids and point coordinates. |
 
 Statistical outputs have their own **Save statistics** button. Exports can contain participant identifiers, input data and video frames. Review them before sharing.
+
+In the **maps** folder, `map_summary.csv` links each map number to its condition, projection, contributor counts and mean coordinates. The `_people.csv` files contain projected counts and participant means. The `_events.csv` files contain event centres and visible sample counts when available. Coordinates run from 0 to 1 from the top left. The two density matrices use 640 columns and 360 rows. Minimum N applies to the projected gaze count for each map. If no candidate projects, the software omits the fixation grid and fixation-only figures. Review identifiers and any static-scene images before sharing your exports.
 
 ![Export panel for recording, frame and group bundles](screenshots/export.png)
 
@@ -253,7 +284,7 @@ Statistical outputs have their own **Save statistics** button. Exports can conta
 | --- | --- |
 | No recordings found | Check the filename pattern or use **Map Unity CSV**. Verify the timestamp units and starred columns. |
 | Video plays without overlays | Confirm frame metadata, video dimensions, timing, shared coordinates and a valid direction or hit. Check the status message before interpreting a blank frame. |
-| No Density tab | Select one session and one block. Review **Issues**, **Viewport** and Minimum N. The synthetic study has camera metadata only for Block A. |
+| No Group maps tab | Check the selected session and block. Review **Issues**, **Viewport** and Minimum N. The synthetic study has camera metadata only for Block A. |
 | A paired test is unavailable | Select comparable blocks for the same participants. A single block cannot support a repeated condition comparison. Check missing values and duplicate attempts. |
 | MFA reports one group | Select varying attributes from two groups. For custom CSVs check both prefixes and the two underscores. |
 | Empty or constant attribute | Inspect the exact item label and exposure window. A participant who never saw a product should not automatically receive a zero score. |
